@@ -1,0 +1,284 @@
+:root {
+  --primary-cyan: #60a5fa;
+  --bg-dark: #000000;
+  --glass-bg: rgba(0, 0, 0, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --text-dim: rgba(255, 255, 255, 0.5);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--bg-dark);
+  font-family: 'Outfit', sans-serif;
+  color: white;
+  user-select: none;
+}
+
+#app {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--bg-dark);
+}
+
+#canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+/* BRANDING */
+#branding {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  z-index: 10;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sparkle {
+  color: var(--primary-cyan);
+  font-size: 1.4rem;
+}
+
+#branding h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 500;
+  background: linear-gradient(to right, #60a5fa, #a78bfa);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 8px 0 0 0;
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--text-dim);
+}
+
+/* INFO CARD */
+#flow-card {
+  position: absolute;
+  top: 150px;
+  left: 20px;
+  width: 240px;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  z-index: 10;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  background-color: #4ade80;
+  border-radius: 50%;
+}
+
+.mode-text {
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--text-dim);
+  letter-spacing: 0.05em;
+}
+
+#flow-card h2 {
+  margin: 0 0 10px 0;
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+.color-indicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.color-dot {
+  width: 10px;
+  height: 10px;
+  background-color: var(--primary-cyan);
+  border-radius: 50%;
+}
+
+.color-hex {
+  font-size: 0.75rem;
+  font-family: monospace;
+  color: var(--text-dim);
+}
+
+.description {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  font-weight: 300;
+  color: var(--text-dim);
+}
+
+/* CAMERA SECTION & CONTROLS */
+#camera-section {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 15px;
+  z-index: 10;
+}
+
+.camera-window {
+  width: 240px;
+  height: 140px;
+  background: #000;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+#input_video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+}
+
+#status-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+#status {
+  font-family: monospace;
+  font-size: 0.7rem;
+  color: var(--primary-cyan);
+  letter-spacing: 1px;
+}
+
+.action-bar {
+  display: flex;
+  gap: 10px;
+}
+
+#auto-detect {
+  background: #111;
+  border: 1px solid var(--glass-border);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 500;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  background: #2b3e50;
+  border: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+#debug-log {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  font-family: monospace;
+  font-size: 0.6rem;
+  color: var(--text-dim);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* MOBILE RESPONSIVENESS */
+@media (max-width: 768px) {
+  #branding {
+    top: 20px;
+    left: 20px;
+  }
+
+  #branding h1 {
+    font-size: 1.4rem;
+  }
+
+  .sparkle {
+    font-size: 1rem;
+  }
+
+  .subtitle {
+    font-size: 0.7rem;
+  }
+
+  #camera-section {
+    bottom: 15px;
+    right: 15px;
+    width: 140px;
+    /* Smaller preview on mobile */
+  }
+
+  .camera-window {
+    width: 140px;
+    height: 100px;
+  }
+
+  .action-bar {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  #auto-detect {
+    padding: 8px 12px;
+    font-size: 0.6rem;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* TOUCH OPTIMIZATION */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
